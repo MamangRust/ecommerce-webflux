@@ -1,0 +1,32 @@
+package com.sanedge.ecommerce.models.order;
+
+import com.sanedge.ecommerce.models.BaseModel;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(callSuper = true)
+@Table(name = "orders")
+public class Order extends BaseModel {
+    @Id
+    @Column("order_id")
+    private Long orderId;
+
+    @Column("user_id")
+    private Integer userId;
+
+    @Column("merchant_id")
+    private Integer merchantId;
+
+    @Column("total_price")
+    private Integer totalPrice;
+}
